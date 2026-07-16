@@ -7,7 +7,7 @@ const purchaseRoutes = require("./routes/purchaseRoutes");
 const app = express();
 conectarDB();
 app.use(express.json());
-app.get("/", (req, res) => {
+app.get("/", (req, res) => {n
   res.send("API corriendo");
 });
 app.use("/api/auth", authRoutes);

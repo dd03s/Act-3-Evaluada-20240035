@@ -1,5 +1,5 @@
 const axios = require("axios");
-const WOMPI_BASE_URL = "";
+const WOMPI_BASE_URL = "https://sandbox.wompi.co/v1";
 const generarToken = async (req, res) => {
   try {
     const publicKey = process.env.WOMPI_PUBLIC_KEY;
@@ -25,10 +25,10 @@ const transaccionPrueba = async (req, res) => {
 
     if (!acceptanceToken || !cardToken || !customerEmail) {
       return res.status(400).json({
-        mensaje: "se requiee aceptanceToken, cartoken y customermail",
+        mensaje: "Se requiere aceptanceToken, cardtoken y customermail",
       });
-}
-const montoEnCentavos = 750;
+    }
+    const montoEnCentavos = 750;
     const respuesta = await axios.post(
       `${WOMPI_BASE_URL}/transactions`,
       {
@@ -48,16 +48,17 @@ const montoEnCentavos = 750;
           Authorization: `Bearer ${process.env.WOMPI_PRIVATE_KEY}`,
         },
       }
-);
+    );
     res.status(200).json({
       mensaje: "transaccion realizada",
       transaccion: respuesta.data.data,
     });
   } catch (error) {
     res.status(500).json({
-      mensaje: "error",
+      mensaje: "error ",
       error: error.response ? error.response.data : error.message,
     });
   }
 };
+
 module.exports = { generarToken, transaccionPrueba };
